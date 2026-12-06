@@ -137,8 +137,19 @@ export function useAuth() {
     }
   }
 
+  function updateCurrentUser(updatedUser: CurrentUser): void {
+    if (status.value === "authenticated" && user.value?.id === updatedUser.id) {
+      user.value = updatedUser;
+    }
+  }
+
   async function restore(): Promise<void> {
-    if (import.meta.server || status.value !== "unknown" || busy.value) {
+    if (
+      import.meta.server ||
+      busy.value ||
+      status.value === "authenticated" ||
+      status.value === "anonymous"
+    ) {
       return;
     }
 
@@ -149,7 +160,7 @@ export function useAuth() {
 
       if (normalized.statusCode === 401) {
         clearSession();
-      } else if (status.value === "unknown") {
+      } else if (status.value === "unknown" || status.value === "unavailable") {
         status.value = "unavailable";
       }
     }
@@ -233,5 +244,6 @@ export function useAuth() {
     getAccessToken,
     getCurrentToken,
     clearSession,
+    updateCurrentUser,
   };
 }

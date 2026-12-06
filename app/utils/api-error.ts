@@ -17,6 +17,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+export function isAuthenticationFailure(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    error.statusCode === 401 &&
+    error.code !== "INVALID_CREDENTIALS"
+  );
+}
+
 export function normalizeApiError(error: unknown): ApiError {
   if (error instanceof ApiError) {
     return error;

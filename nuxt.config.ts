@@ -18,6 +18,7 @@ export default defineNuxtConfig({
     "~/assets/css/typography.css",
     "~/assets/css/main.css",
     "~/assets/css/markdown.css",
+    "~/assets/css/account.css",
   ],
 
   runtimeConfig: {
@@ -38,6 +39,14 @@ export default defineNuxtConfig({
     },
 
     "/profile": {
+      ssr: false,
+    },
+
+    "/login": {
+      ssr: false,
+    },
+
+    "/sign-up": {
       ssr: false,
     },
   },

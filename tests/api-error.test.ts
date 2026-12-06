@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { ApiError, normalizeApiError } from "../app/utils/api-error";
+import {
+  ApiError,
+  normalizeApiError,
+  isAuthenticationFailure,
+} from "../app/utils/api-error";
 
 describe("normalizeApiError", () => {
   it("preserves existing API errors", () => {
@@ -85,5 +89,49 @@ describe("normalizeApiError", () => {
     const error = normalizeApiError(null);
 
     expect(error.code).toBe("UNKNOWN_ERROR");
+  });
+
+  describe("isAuthenticationFailure", () => {
+    it("recognizes expired sessions", () => {
+      expect(
+        isAuthenticationFailure(
+          new ApiError(401, "INVALID_SESSION", "Session expired"),
+        ),
+      ).toBe(true);
+    });
+
+    it("recognizes missing authentication", () => {
+      expect(
+        isAuthenticationFailure(
+          new ApiError(
+            401,
+            "AUTHENTICATION_REQUIRED",
+            "Authentication required",
+          ),
+        ),
+      ).toBe(true);
+    });
+
+    it("does not treat incorrect passwords as session failures", () => {
+      expect(
+        isAuthenticationFailure(
+          new ApiError(401, "INVALID_CREDENTIALS", "Incorrect password"),
+        ),
+      ).toBe(false);
+    });
+
+    it("does not attempt refresh for forbidden requests", () => {
+      expect(
+        isAuthenticationFailure(
+          new ApiError(403, "FORBIDDEN", "Permission denied"),
+        ),
+      ).toBe(false);
+    });
+
+    it("does not attempt refresh for network failures", () => {
+      expect(isAuthenticationFailure(new Error("Connection refused"))).toBe(
+        false,
+      );
+    });
   });
 });

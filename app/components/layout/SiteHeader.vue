@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AccountMenu from "./AccountMenu.vue";
 const config = useRuntimeConfig();
 </script>
 
@@ -16,6 +17,8 @@ const config = useRuntimeConfig();
           <NuxtLink to="/"> Writing </NuxtLink>
 
           <a :href="config.public.portfolioUrl"> Portfolio </a>
+
+          <AccountMenu />
         </nav>
       </div>
     </div>
@@ -73,14 +76,14 @@ const config = useRuntimeConfig();
   gap: var(--space-5);
 }
 
-.nav-links a {
+.nav-links > a {
   color: var(--color-gold);
   font-size: var(--font-size-sm);
   font-weight: 600;
   text-decoration: none;
 }
 
-.nav-links a:hover,
+.nav-links > a:hover,
 .brand:hover {
   color: var(--color-pink);
 }

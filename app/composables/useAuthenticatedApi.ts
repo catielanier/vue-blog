@@ -1,4 +1,4 @@
-import { ApiError } from "../utils/api-error";
+import { isAuthenticationFailure } from "../utils/api-error";
 
 export function useAuthenticatedApi() {
   const api = useApi();
@@ -20,7 +20,7 @@ export function useAuthenticatedApi() {
         accessToken,
       });
     } catch (error) {
-      if (!(error instanceof ApiError) || error.statusCode !== 401) {
+      if (!isAuthenticationFailure(error)) {
         throw error;
       }
     }
@@ -38,7 +38,10 @@ export function useAuthenticatedApi() {
         accessToken: refreshedToken,
       });
     } catch (error) {
-      if (error instanceof ApiError && error.statusCode === 401) {
+      if (
+        isAuthenticationFailure(error) &&
+        auth.getCurrentToken() === refreshedToken
+      ) {
         auth.clearSession();
       }
 
