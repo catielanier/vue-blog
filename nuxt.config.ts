@@ -17,6 +17,7 @@ export default defineNuxtConfig({
     "~/assets/css/tokens.css",
     "~/assets/css/typography.css",
     "~/assets/css/main.css",
+    "~/assets/css/markdown.css",
   ],
 
   runtimeConfig: {
