@@ -13,11 +13,31 @@ export default defineNuxtConfig({
     strict: true,
   },
 
+  css: [
+    "~/assets/css/tokens.css",
+    "~/assets/css/typography.css",
+    "~/assets/css/main.css",
+  ],
+
   runtimeConfig: {
     public: {
       apiBase: "",
       siteUrl: "https://blog.catielanier.ca",
       portfolioUrl: "https://catielanier.ca",
+    },
+  },
+
+  routeRules: {
+    "/admin": {
+      ssr: false,
+    },
+
+    "/admin/**": {
+      ssr: false,
+    },
+
+    "/profile": {
+      ssr: false,
     },
   },
 
@@ -46,6 +66,19 @@ export default defineNuxtConfig({
           rel: "icon",
           type: "image/x-icon",
           href: "/favicon.ico",
+        },
+        {
+          rel: "preconnect",
+          href: "https://fonts.googleapis.com",
+        },
+        {
+          rel: "preconnect",
+          href: "https://fonts.gstatic.com",
+          crossorigin: "anonymous",
+        },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap",
         },
       ],
     },
