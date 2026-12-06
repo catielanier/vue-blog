@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArticleDiscussion from "../../components/comments/ArticleDiscussion.vue";
 import ArticleHeaderImage from "../../components/article/ArticleHeaderImage.vue";
 import ArticleMeta from "../../components/article/ArticleMeta.vue";
 import ArticleShare from "../../components/article/ArticleShare.vue";
@@ -202,6 +203,13 @@ onBeforeUnmount(() => {
               Back to all writing
             </NuxtLink>
           </footer>
+
+          <ArticleDiscussion
+            :key="article.id"
+            :post-id="article.id"
+            :article-author-id="article.author?.id"
+            :comments-enabled="article.commentsEnabled"
+          />
         </div>
       </section>
     </article>
