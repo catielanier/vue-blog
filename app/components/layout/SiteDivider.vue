@@ -45,13 +45,13 @@ withDefaults(
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(1rem, 2vw, 2rem);
 }
 
 .divider-line {
   position: absolute;
   width: 100%;
-  height: 1px;
+  height: 2px;
 
   background: linear-gradient(
     to right,
