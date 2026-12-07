@@ -1,70 +1,40 @@
 {
   "name": "vue-blog",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
+  "description": "Catie Lanier Blog",
   "scripts": {
-    "client": "nuxt",
-    "server": "nodemon api/_server.js",
+    "dev": "nuxt dev",
     "build": "nuxt build",
-    "start": "nuxt start",
-    "generate": "nuxt generate"
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit": "pnpm audit",
+    "audit:prod": "pnpm audit --prod",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  },
+  "engines": {
+    "node": ">=26 <27"
   },
   "dependencies": {
-    "@nuxtjs/proxy": "^2.0.1",
-    "axios": "^0.19.2",
-    "bcryptjs": "^2.4.3",
-    "body-parser": "^1.19.0",
-    "core-js": "^3.6.5",
-    "express": "^4.17.1",
-    "http": "^0.0.1-security",
-    "http-proxy-middleware": "^1.0.5",
-    "jsonwebtoken": "^8.5.1",
-    "luxon": "^1.24.1",
-    "mavon-editor": "^2.9.0",
-    "mongoose": "^5.9.27",
-    "nuxt": "^2.14.0",
-    "path": "^0.12.7",
-    "vue-datetime": "^1.0.0-beta.14",
-    "vue-fragment": "^1.5.1",
-    "vue-meta": "^2.4.0",
-    "vue-select": "^3.10.7",
-    "vue-simple-markdown": "^1.1.4",
-    "weekstart": "^1.0.1"
+    "highlight.js": "^11.12.0",
+    "markdown-it": "^15.0.3",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
   },
-  "devDependencies": {},
-  "vercel": {
-    "alias": "corey-lanier-blog",
-    "name": "blog",
-    "env": {
-      "PORT": "4000",
-      "SECRET": "@secret",
-      "MONGODB_URI": "@mongodb_uri"
-    },
-    "version": 2,
-    "builds": [
-      {
-        "src": "nuxt.config.js",
-        "use": "@nuxtjs/vercel-builder",
-        "config": {}
-      }
-    ],
-    "routes": [
-      {
-        "src": "/api/posts/(.+)",
-        "dest": "/api/posts.js"
-      },
-      {
-        "src": "/api/users/(.+)",
-        "dest": "/api/users.js"
-      },
-      {
-        "src": "/api/comments/(.+)",
-        "dest": "/api/comments.js"
-      },
-      {
-        "src": "/(.*)",
-        "dest": "/"
-      }
-    ]
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.0"
   }
 }

@@ -1,0 +1,140 @@
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  margin: 0;
+
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.editor-page-hero {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  background: var(--color-blush);
+}
+
+.editor-page-hero .eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.editor-page-hero h1 {
+  margin-bottom: var(--space-4);
+}
+
+.editor-page-hero .lede {
+  margin-bottom: 0;
+}
+
+.editor-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  margin-bottom: var(--space-6);
+
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.editor-back-link:hover {
+  text-decoration: underline;
+}
+
+.editor-page-section {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.article-editor-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  min-width: 0;
+}
+
+.sticky-editor-actions {
+  position: sticky;
+  top: 80px;
+  z-index: 20;
+}
+
+.editor-error-summary {
+  scroll-margin-top: 160px;
+}
+
+.editor-error-summary ul {
+  margin-block: var(--space-3) 0;
+}
+
+.editor-error-summary li + li {
+  margin-top: var(--space-1);
+}
+
+.editor-success-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  padding: var(--space-8);
+
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-pink);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.editor-success-panel h2,
+.editor-success-panel p {
+  margin: 0;
+}
+
+.editor-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.editor-success-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: var(--space-3) var(--space-5);
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+
+  text-decoration: none;
+}
+
+.editor-success-actions a:hover {
+  background: var(--color-blush);
+}
+
+@media (max-width: 768px) {
+  .sticky-editor-actions {
+    position: static;
+  }
+}

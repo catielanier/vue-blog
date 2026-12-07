@@ -1,0 +1,50 @@
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.settings-form .form-field {
+  margin-bottom: 0;
+}
+
+.settings-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.current-value {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  padding: var(--space-4);
+
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.current-value span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.current-value strong {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .settings-actions > button {
+    width: 100%;
+  }
+}
