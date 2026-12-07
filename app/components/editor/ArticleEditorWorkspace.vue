@@ -609,15 +609,31 @@ onBeforeUnmount(() => {
                 </span>
               </div>
 
-              <NuxtLink
-                v-if="publicUrl"
-                :to="publicUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="editor-public-link"
-              >
-                View published article ↗
-              </NuxtLink>
+              <div class="article-management-actions">
+                <NuxtLink
+                  v-if="publicUrl"
+                  :to="publicUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="editor-public-link"
+                >
+                  View published article ↗
+                </NuxtLink>
+
+                <NuxtLink
+                  v-if="auth.isAdmin.value"
+                  :to="{
+                    path: '/admin/comments',
+                    query: {
+                      postId: article.id,
+                      status: 'all',
+                    },
+                  }"
+                  class="editor-public-link"
+                >
+                  Manage comments
+                </NuxtLink>
+              </div>
             </div>
 
             <div class="sticky-editor-actions">
@@ -879,5 +895,12 @@ onBeforeUnmount(() => {
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
+}
+
+.article-management-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 </style>

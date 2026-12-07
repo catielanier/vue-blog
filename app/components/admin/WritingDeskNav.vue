@@ -1,22 +1,45 @@
 <script setup lang="ts">
 import type { ManagedStatusFilter } from "../../utils/writing-desk";
+
 import { parsePublicationStatus } from "../../utils/writing-desk";
 
 const route = useRoute();
 const auth = useAuth();
 
-const { isAuthenticated, isAuthor } = auth;
+const { isAuthenticated, isAuthor, isAdmin } = auth;
 
 const activeStatus = computed(() => parsePublicationStatus(route.query.status));
 
-const sections: {
+const articlesActive = computed(
+  () => route.path === "/admin" || route.path.startsWith("/admin/posts/"),
+);
+
+const commentsActive = computed(
+  () =>
+    route.path === "/admin/comments" ||
+    route.path.startsWith("/admin/comments/"),
+);
+
+const articleFilters: {
   label: string;
   status: ManagedStatusFilter;
 }[] = [
-  { label: "All articles", status: "all" },
-  { label: "Published", status: "published" },
-  { label: "Drafts", status: "draft" },
-  { label: "Scheduled", status: "scheduled" },
+  {
+    label: "All articles",
+    status: "all",
+  },
+  {
+    label: "Published",
+    status: "published",
+  },
+  {
+    label: "Drafts",
+    status: "draft",
+  },
+  {
+    label: "Scheduled",
+    status: "scheduled",
+  },
 ];
 
 function destination(status: ManagedStatusFilter) {
@@ -38,23 +61,76 @@ function isActive(status: ManagedStatusFilter): boolean {
     aria-label="Writing Desk navigation"
   >
     <div class="container desk-nav-inner">
-      <div class="desk-nav-links">
+      <div class="desk-nav-primary">
+        <div class="desk-nav-links">
+          <NuxtLink
+            to="/admin"
+            class="desk-nav-link"
+            :class="{ active: articlesActive }"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"
+              />
+              <path d="M14 2v6h6" />
+              <path d="M8 13h8M8 17h6" />
+            </svg>
+
+            Articles
+          </NuxtLink>
+
+          <NuxtLink
+            v-if="isAdmin"
+            to="/admin/comments"
+            class="desk-nav-link"
+            :class="{ active: commentsActive }"
+            :aria-current="commentsActive ? 'page' : undefined"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 15-4Z" />
+              <path d="M9 10h6M9 14h4" />
+            </svg>
+
+            Comments
+          </NuxtLink>
+        </div>
+
+        <NuxtLink to="/admin/posts/new" class="desk-new-link">
+          <span aria-hidden="true">＋</span>
+          New article
+        </NuxtLink>
+      </div>
+
+      <div v-if="articlesActive" class="desk-nav-secondary">
         <NuxtLink
-          v-for="section in sections"
+          v-for="section in articleFilters"
           :key="section.status"
           :to="destination(section.status)"
-          class="desk-nav-link"
-          :class="{ active: isActive(section.status) }"
+          class="desk-filter-link"
+          :class="{
+            active: isActive(section.status),
+          }"
           :aria-current="isActive(section.status) ? 'page' : undefined"
         >
           {{ section.label }}
         </NuxtLink>
       </div>
-
-      <NuxtLink to="/admin/posts/new" class="desk-new-link">
-        <span aria-hidden="true">＋</span>
-        New article
-      </NuxtLink>
     </div>
   </nav>
 </template>
@@ -67,10 +143,16 @@ function isActive(status: ManagedStatusFilter): boolean {
 
 .desk-nav-inner {
   display: flex;
+  flex-direction: column;
+}
+
+.desk-nav-primary {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--space-3);
+
   padding-block: var(--space-3);
 }
 
@@ -87,8 +169,11 @@ function isActive(status: ManagedStatusFilter): boolean {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+
   padding: var(--space-2) var(--space-4);
+
   border-radius: var(--radius-md);
+
   font-size: var(--font-size-sm);
   font-weight: 500;
   text-decoration: none;
@@ -97,6 +182,12 @@ function isActive(status: ManagedStatusFilter): boolean {
 .desk-nav-link {
   color: var(--color-primary);
   border: 1px solid transparent;
+}
+
+.desk-nav-link svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 .desk-nav-link:hover,
@@ -115,6 +206,39 @@ function isActive(status: ManagedStatusFilter): boolean {
   color: var(--color-primary-text);
 }
 
+.desk-nav-secondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  padding-block: var(--space-2);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.desk-filter-link {
+  padding: var(--space-2) var(--space-3);
+
+  color: var(--color-primary);
+
+  border-radius: var(--radius-sm);
+
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.desk-filter-link:hover {
+  background: var(--color-blush);
+}
+
+.desk-filter-link.active {
+  background: var(--color-blush);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 @media (max-width: 640px) {
   .desk-new-link {
     width: 100%;
@@ -122,6 +246,10 @@ function isActive(status: ManagedStatusFilter): boolean {
 
   .desk-nav-link {
     padding-inline: var(--space-3);
+  }
+
+  .desk-nav-secondary {
+    gap: var(--space-1);
   }
 }
 </style>

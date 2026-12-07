@@ -228,6 +228,20 @@ onBeforeUnmount(() => {
               Edit article
             </NuxtLink>
 
+            <NuxtLink
+              v-if="auth.isAuthenticated.value && auth.isAdmin.value"
+              :to="{
+                path: '/admin/comments',
+                query: {
+                  postId: article.id,
+                  status: 'all',
+                },
+              }"
+              class="edit-article-link"
+            >
+              Manage comments
+            </NuxtLink>
+
             <NuxtLink to="/#articles" class="back-link">
               <span aria-hidden="true">←</span>
               Back to all writing
