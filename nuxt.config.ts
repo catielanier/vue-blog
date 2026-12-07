@@ -19,6 +19,7 @@ export default defineNuxtConfig({
     "~/assets/css/main.css",
     "~/assets/css/markdown.css",
     "~/assets/css/account.css",
+    "~/assets/css/editor.css",
   ],
 
   runtimeConfig: {
