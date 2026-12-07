@@ -6,7 +6,7 @@ import type { PaginatedResponse } from "../../types/api";
 import CommentAvatar from "./CommentAvatar.vue";
 import CommentComposer from "./CommentComposer.vue";
 import CommentItem from "./CommentItem.vue";
-import CommentPagination from "./CommentPagination.vue";
+import InlinePagination from "../ui/InlinePagination.vue";
 import PrivateCommentList from "./PrivateCommentList.vue";
 
 import BaseAlert from "../ui/BaseAlert.vue";
@@ -567,7 +567,7 @@ onBeforeUnmount(() => {
         />
       </div>
 
-      <CommentPagination
+      <InlinePagination
         v-if="pagination"
         :pagination="pagination"
         :busy="mutationBusy || isLoading"

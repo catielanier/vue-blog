@@ -4,7 +4,7 @@ import type { OwnComment } from "../../types/comment";
 import type { Pagination } from "../../types/api";
 
 import CommentItem from "./CommentItem.vue";
-import CommentPagination from "./CommentPagination.vue";
+import InlinePagination from "../ui/InlinePagination.vue";
 
 defineProps<{
   title: string;
@@ -52,7 +52,7 @@ const emit = defineEmits<{
       />
     </div>
 
-    <CommentPagination
+    <InlinePagination
       v-if="pagination"
       :pagination="pagination"
       :busy="disabled"

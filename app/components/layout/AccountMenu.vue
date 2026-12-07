@@ -4,7 +4,7 @@ import { getAuthErrorMessage } from "../../utils/auth-error";
 const auth = useAuth();
 const route = useRoute();
 
-const { user, status, busy, isAuthenticated } = auth;
+const { user, status, busy, isAuthenticated, isAuthor } = auth;
 
 const menu = ref<HTMLDetailsElement | null>(null);
 const logoutError = ref("");
@@ -154,6 +154,30 @@ onBeforeUnmount(() => {
             </svg>
 
             My account
+          </NuxtLink>
+
+          <NuxtLink
+            v-if="isAuthor"
+            to="/admin"
+            class="account-link"
+            @click="closeMenu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+
+            Writing Desk
           </NuxtLink>
 
           <div class="account-separator" />

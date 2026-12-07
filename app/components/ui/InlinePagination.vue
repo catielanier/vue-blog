@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { Pagination } from "../../types/api";
 
-import BaseButton from "../ui/BaseButton.vue";
+import BaseButton from "./BaseButton.vue";
 
 defineProps<{
   pagination: Pagination;
   busy?: boolean;
+  label?: string;
 }>();
 
 const emit = defineEmits<{
@@ -17,7 +18,7 @@ const emit = defineEmits<{
   <nav
     v-if="pagination.totalPages > 1"
     class="comment-pagination"
-    aria-label="Comment pagination"
+    :aria-label="label ?? 'Pagination'"
   >
     <BaseButton
       variant="secondary"
