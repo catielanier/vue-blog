@@ -81,6 +81,10 @@ const emptyMessage = computed(() => {
     return "No articles match your search.";
   }
 
+  if (filters.value.tag) {
+    return "No articles match the selected tag.";
+  }
+
   switch (filters.value.status) {
     case "draft":
       return "You don't have any drafts yet.";
@@ -120,6 +124,7 @@ function resetFilters(): Promise<void> {
     search: "",
     sort: "newest",
     status: "all",
+    tag: "",
   });
 }
 
@@ -225,6 +230,26 @@ watch(
                 :active-status="filters.status"
                 @select="selectStatus"
               />
+
+              <div v-if="filters.tag" class="active-tag-filter">
+                <button
+                  type="button"
+                  class="tag-filter-chip"
+                  @click="updateFilters({ tag: '' })"
+                >
+                  Tag: {{ filters.tag }}
+
+                  <span aria-hidden="true">×</span>
+                </button>
+
+                <NuxtLink
+                  v-if="isAdmin"
+                  to="/admin/tags"
+                  class="manage-tags-link"
+                >
+                  Manage tags
+                </NuxtLink>
+              </div>
             </div>
 
             <div v-if="loading" class="desk-state" role="status">
@@ -491,5 +516,43 @@ watch(
 .new-article-link:hover {
   background: var(--color-primary-hover);
   color: var(--color-primary-text);
+}
+
+.active-tag-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.tag-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  padding: var(--space-2) var(--space-3);
+
+  background: var(--color-blush);
+  color: var(--color-primary);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.tag-filter-chip:hover {
+  border-color: var(--color-primary);
+}
+
+.tag-filter-chip span {
+  font-size: var(--font-size-lg);
+  line-height: 1;
+}
+
+.manage-tags-link {
+  color: var(--color-link);
+  font-size: var(--font-size-sm);
 }
 </style>

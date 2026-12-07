@@ -20,6 +20,10 @@ const commentsActive = computed(
     route.path.startsWith("/admin/comments/"),
 );
 
+const tagsActive = computed(
+  () => route.path === "/admin/tags" || route.path.startsWith("/admin/tags/"),
+);
+
 const articleFilters: {
   label: string;
   status: ManagedStatusFilter;
@@ -108,6 +112,31 @@ function isActive(status: ManagedStatusFilter): boolean {
             </svg>
 
             Comments
+          </NuxtLink>
+
+          <NuxtLink
+            v-if="isAdmin"
+            to="/admin/tags"
+            class="desk-nav-link"
+            :class="{ active: tagsActive }"
+            :aria-current="tagsActive ? 'page' : undefined"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3L20 10.7a2 2 0 0 1 0 2.8Z"
+              />
+              <circle cx="7.5" cy="7.5" r="1" />
+            </svg>
+
+            Tags
           </NuxtLink>
         </div>
 

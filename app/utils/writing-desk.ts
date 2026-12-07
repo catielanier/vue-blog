@@ -13,6 +13,7 @@ export interface WritingDeskFilters {
   search: string;
   sort: PostSort;
   status: ManagedStatusFilter;
+  tag?: string;
 }
 
 export function parsePublicationStatus(value: unknown): ManagedStatusFilter {
@@ -27,14 +28,26 @@ export function parsePublicationStatus(value: unknown): ManagedStatusFilter {
   }
 }
 
+export function parseManagedTagFilter(value: unknown): string | undefined {
+  if (typeof value !== "string") {
+    return undefined;
+  }
+
+  return value.trim() || undefined;
+}
+
 export function parseWritingDeskFilters(
   query: Record<string, unknown>,
 ): WritingDeskFilters {
+  const tag = parseManagedTagFilter(query.tag);
+
   return {
     page: parsePage(query.page),
     search: parseSearch(query.search),
     sort: parseSort(query.sort),
     status: parsePublicationStatus(query.status),
+
+    ...(tag ? { tag } : {}),
   };
 }
 
@@ -57,6 +70,10 @@ export function buildWritingDeskQuery(
 
   if (filters.status !== "all") {
     query.status = filters.status;
+  }
+
+  if (filters.tag) {
+    query.tag = filters.tag;
   }
 
   return query;

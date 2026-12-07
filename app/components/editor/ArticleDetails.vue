@@ -10,6 +10,9 @@ import TagPicker from "./TagPicker.vue";
 
 import { MAX_EXCERPT_LENGTH } from "../../utils/article-editor";
 
+const auth = useAuth();
+const { isAdmin } = auth;
+
 defineProps<{
   disabled?: boolean;
   errors: ArticleEditorErrors;
@@ -89,7 +92,13 @@ const model = defineModel<ArticleEditorState>({
       <div class="details-divider" />
 
       <div class="tag-settings">
-        <h3>Tags</h3>
+        <div class="tag-settings-heading">
+          <h3>Tags</h3>
+
+          <NuxtLink v-if="isAdmin" to="/admin/tags" class="manage-tags-link">
+            Manage tags
+          </NuxtLink>
+        </div>
 
         <TagPicker
           v-model="model.tags"
@@ -132,5 +141,19 @@ const model = defineModel<ArticleEditorState>({
 .details-divider {
   height: 1px;
   background: var(--color-border);
+}
+
+.tag-settings-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.manage-tags-link {
+  color: var(--color-link);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
 }
 </style>

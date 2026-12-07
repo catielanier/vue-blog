@@ -245,6 +245,30 @@ onBeforeUnmount(() => {
             Moderate comments
           </NuxtLink>
 
+          <NuxtLink
+            v-if="isAdmin"
+            to="/admin/tags"
+            class="account-link"
+            @click="closeMenu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3L20 10.7a2 2 0 0 1 0 2.8Z"
+              />
+              <circle cx="7.5" cy="7.5" r="1" />
+            </svg>
+
+            Manage tags
+          </NuxtLink>
+
           <div class="account-separator" />
 
           <button

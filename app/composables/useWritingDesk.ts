@@ -56,6 +56,7 @@ export function useWritingDesk() {
     () =>
       filters.value.status !== "all" ||
       Boolean(filters.value.search) ||
+      Boolean(filters.value.tag) ||
       filters.value.sort !== "newest",
   );
 
@@ -111,6 +112,7 @@ export function useWritingDesk() {
           perPage: MANAGED_POSTS_PER_PAGE,
 
           search: currentFilters.search || undefined,
+          tag: currentFilters.tag || undefined,
 
           sort: currentFilters.sort,
 
