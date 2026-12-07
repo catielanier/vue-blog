@@ -20,6 +20,7 @@ import type { ManagedStatusFilter } from "../../utils/writing-desk";
 
 definePageMeta({
   middleware: "author",
+  layout: "admin",
 });
 
 useSeoMeta({
@@ -195,29 +196,21 @@ watch(
                 </p>
               </div>
 
-              <BaseButton
-                variant="secondary"
-                size="sm"
-                :disabled="loading || statsLoading"
-                @click="refreshAll"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  class="refresh-icon"
-                >
-                  <path d="M20 7v5h-5" />
-                  <path d="M4 17a8 8 0 0 0 14-1" />
-                  <path d="M20 12A8 8 0 0 0 6 8L4 12" />
-                </svg>
+              <div class="management-actions">
+                <NuxtLink to="/admin/posts/new" class="new-article-link">
+                  <span aria-hidden="true">＋</span>
+                  New article
+                </NuxtLink>
 
-                Refresh
-              </BaseButton>
+                <BaseButton
+                  variant="secondary"
+                  size="sm"
+                  :disabled="loading || statsLoading"
+                  @click="refreshAll"
+                >
+                  Refresh
+                </BaseButton>
+              </div>
             </header>
 
             <div class="management-filters">
@@ -465,5 +458,38 @@ watch(
 
 .empty-desk button {
   margin-top: var(--space-5);
+}
+
+.management-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.new-article-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  min-height: 36px;
+  padding: var(--space-2) var(--space-3);
+
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.new-article-link:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-primary-text);
 }
 </style>

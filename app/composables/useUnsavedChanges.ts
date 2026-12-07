@@ -5,18 +5,7 @@ export function useUnsavedChanges(
   enabled: Readonly<Ref<boolean>>,
   saving: Readonly<Ref<boolean>>,
 ) {
-  function handleBeforeUnload(event: BeforeUnloadEvent): void {
-    if (!enabled.value) {
-      return;
-    }
-
-    if (dirty.value || saving.value) {
-      event.preventDefault();
-      event.returnValue = "";
-    }
-  }
-
-  onBeforeRouteLeave(() => {
+  function shouldLeave(): boolean {
     if (!enabled.value) {
       return true;
     }
@@ -32,6 +21,27 @@ export function useUnsavedChanges(
     return window.confirm(
       "You have unsaved article changes. Leave the editor?",
     );
+  }
+
+  function handleBeforeUnload(event: BeforeUnloadEvent): void {
+    if (!enabled.value) {
+      return;
+    }
+
+    if (dirty.value || saving.value) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  }
+
+  onBeforeRouteLeave(() => shouldLeave());
+
+  onBeforeRouteUpdate((to, from) => {
+    if (to.path === from.path) {
+      return true;
+    }
+
+    return shouldLeave();
   });
 
   onMounted(() => {

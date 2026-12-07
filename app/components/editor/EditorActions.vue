@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import type { ArticleSaveAction, PublicationTiming } from "../../types/editor";
 
+import type { PublicationStatus } from "../../types/post";
+
 import BaseButton from "../ui/BaseButton.vue";
 
-defineProps<{
+const props = defineProps<{
   dirty: boolean;
   publicationTiming: PublicationTiming;
+  status?: PublicationStatus;
   saving?: ArticleSaveAction | null;
   disabled?: boolean;
 }>();
@@ -13,6 +16,26 @@ defineProps<{
 const emit = defineEmits<{
   save: [action: ArticleSaveAction];
 }>();
+
+const draftLabel = computed(() =>
+  props.status && props.status !== "draft" ? "Unpublish" : "Save draft",
+);
+
+const publishLabel = computed(() => {
+  if (props.publicationTiming === "scheduled") {
+    return props.status === "scheduled" ? "Save schedule" : "Schedule article";
+  }
+
+  if (props.status === "published") {
+    return "Save changes";
+  }
+
+  if (props.status === "scheduled") {
+    return "Publish now";
+  }
+
+  return "Publish article";
+});
 </script>
 
 <template>
@@ -31,12 +54,12 @@ const emit = defineEmits<{
 
     <div class="editor-action-buttons">
       <BaseButton
-        variant="secondary"
+        :variant="status && status !== 'draft' ? 'danger' : 'secondary'"
         :loading="saving === 'draft'"
         :disabled="disabled || Boolean(saving)"
         @click="emit('save', 'draft')"
       >
-        Save draft
+        {{ draftLabel }}
       </BaseButton>
 
       <BaseButton
@@ -44,11 +67,7 @@ const emit = defineEmits<{
         :disabled="disabled || Boolean(saving)"
         @click="emit('save', 'publish')"
       >
-        {{
-          publicationTiming === "scheduled"
-            ? "Schedule article"
-            : "Publish article"
-        }}
+        {{ publishLabel }}
       </BaseButton>
     </div>
   </div>

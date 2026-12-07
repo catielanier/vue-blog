@@ -8,8 +8,9 @@ import SiteDivider from "../../components/layout/SiteDivider.vue";
 import TagLink from "../../components/ui/TagLink.vue";
 
 import { normalizeApiError } from "../../utils/api-error";
-import { articlePath } from "../../utils/article-route";
+import { articlePath, articleEditPath } from "../../utils/article-route";
 import { estimateReadingTime } from "../../utils/reading-time";
+import { canManageResource } from "../../utils/permissions";
 
 definePageMeta({
   key: (route) => route.path,
@@ -117,6 +118,14 @@ useHead(() => ({
   ],
 }));
 
+const canEditArticle = computed(() => {
+  if (!auth.isAuthenticated.value || !auth.isAuthor.value || !article.value) {
+    return false;
+  }
+
+  return canManageResource(auth.user.value, article.value.author?.id ?? "");
+});
+
 let mounted = false;
 
 onMounted(async () => {
@@ -197,6 +206,27 @@ onBeforeUnmount(() => {
 
           <footer class="article-footer">
             <ArticleShare :title="article.title" :url="canonicalUrl" />
+
+            <NuxtLink
+              v-if="canEditArticle"
+              :to="articleEditPath(article.id)"
+              class="edit-article-link"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m16 3 5 5L8 21H3v-5L16 3Z" />
+                <path d="m14 5 5 5" />
+              </svg>
+
+              Edit article
+            </NuxtLink>
 
             <NuxtLink to="/#articles" class="back-link">
               <span aria-hidden="true">←</span>
@@ -285,6 +315,35 @@ onBeforeUnmount(() => {
   padding-top: var(--space-6);
 
   border-top: 1px solid var(--color-border);
+}
+
+.edit-article-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  padding: var(--space-2) var(--space-3);
+  margin-inline-start: var(--space-3);
+
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.edit-article-link:hover {
+  background: var(--color-surface-raised);
+  border-color: var(--color-primary);
+}
+
+.edit-article-link svg {
+  width: 15px;
+  height: 15px;
 }
 
 @media (max-width: 640px) {

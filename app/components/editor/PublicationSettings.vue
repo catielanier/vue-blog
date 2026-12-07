@@ -4,6 +4,10 @@ import type {
   ArticleEditorErrors,
 } from "../../types/editor";
 
+import type { ManagedPostDetail } from "../../types/post";
+
+import { articlePath } from "../../utils/article-route";
+
 import SettingsPanel from "../account/SettingsPanel.vue";
 import BaseAlert from "../ui/BaseAlert.vue";
 
@@ -12,10 +16,23 @@ import {
   toLocalDateTime,
 } from "../../utils/article-editor";
 
-defineProps<{
+const props = defineProps<{
   disabled?: boolean;
   errors: ArticleEditorErrors;
+  article?: ManagedPostDetail | null;
 }>();
+
+const immediateLabel = computed(() =>
+  props.article?.status === "published"
+    ? "Keep published"
+    : "Publish immediately",
+);
+
+const immediateDescription = computed(() =>
+  props.article?.status === "published"
+    ? "Keep the article publicly available without changing its original publication date."
+    : "Make the article available as soon as it is published.",
+);
 
 const model = defineModel<ArticleEditorState>({
   required: true,
@@ -85,9 +102,11 @@ watch(
           />
 
           <span>
-            <strong>Schedule for later</strong>
+            <strong>{{ immediateLabel }}</strong>
 
-            <small> Choose a future publication date and time. </small>
+            <small>
+              {{ immediateDescription }}
+            </small>
           </span>
         </label>
       </fieldset>
@@ -148,14 +167,22 @@ watch(
       <div class="slug-information">
         <h3>Article URL</h3>
 
-        <p class="form-help">
-          A unique URL will be generated from the article title when it is first
-          saved.
-        </p>
+        <template v-if="article">
+          <code class="article-slug">
+            {{ articlePath(article.slug) }}
+          </code>
 
-        <p class="form-help">
-          The URL remains stable if you change the title later.
-        </p>
+          <p class="form-help">
+            This URL remains unchanged when you edit the article title.
+          </p>
+        </template>
+
+        <template v-else>
+          <p class="form-help">
+            A unique URL will be generated from the article title when it is
+            first saved.
+          </p>
+        </template>
       </div>
     </div>
   </SettingsPanel>
@@ -259,6 +286,23 @@ watch(
 .slug-information h3 {
   font-size: 1.5rem;
   margin: 0;
+}
+
+.article-slug {
+  display: block;
+
+  padding: var(--space-3);
+
+  background: var(--color-blush);
+  color: var(--color-primary);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+
+  overflow-wrap: anywhere;
 }
 
 .form-help {

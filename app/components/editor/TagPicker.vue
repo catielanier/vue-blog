@@ -20,6 +20,10 @@ const props = defineProps<{
   error?: string;
 }>();
 
+const emit = defineEmits<{
+  busy: [value: boolean];
+}>();
+
 const model = defineModel<Tag[]>({
   required: true,
 });
@@ -36,6 +40,8 @@ const pagination = ref<Pagination | null>(null);
 
 const loading = ref(false);
 const creating = ref(false);
+
+watch(creating, (value) => emit("busy", value), { flush: "sync" });
 
 const loadError = ref("");
 const createError = ref("");
@@ -219,6 +225,7 @@ onBeforeUnmount(() => {
   disposed = true;
   generation++;
   controller?.abort();
+  emit("busy", false);
 });
 </script>
 

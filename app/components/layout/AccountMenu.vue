@@ -38,6 +38,13 @@ function handleOutsideClick(event: MouseEvent): void {
   }
 }
 
+const editorHasUnsavedChanges = useState<boolean>(
+  "editor:unsaved",
+  () => false,
+);
+
+const editorOperationPending = useState<boolean>("editor:pending", () => false);
+
 function handleEscape(event: KeyboardEvent): void {
   if (event.key !== "Escape" || !menu.value?.open) {
     return;
@@ -49,6 +56,17 @@ function handleEscape(event: KeyboardEvent): void {
 }
 
 async function signOut(): Promise<void> {
+  if (editorOperationPending.value) {
+    return;
+  }
+
+  if (
+    editorHasUnsavedChanges.value &&
+    !window.confirm("You have unsaved article changes. Sign out anyway?")
+  ) {
+    return;
+  }
+
   logoutError.value = "";
 
   try {
@@ -56,7 +74,11 @@ async function signOut(): Promise<void> {
 
     closeMenu();
 
-    if (route.path === "/profile" || route.path.startsWith("/admin")) {
+    if (
+      route.path === "/profile" ||
+      route.path === "/admin" ||
+      route.path.startsWith("/admin/")
+    ) {
       await navigateTo("/");
     }
   } catch (error) {
@@ -180,12 +202,33 @@ onBeforeUnmount(() => {
             Writing Desk
           </NuxtLink>
 
+          <NuxtLink
+            v-if="isAuthor"
+            to="/admin/posts/new"
+            class="account-link"
+            @click="closeMenu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+
+            New article
+          </NuxtLink>
+
           <div class="account-separator" />
 
           <button
             type="button"
             class="logout-button"
-            :disabled="busy"
+            :disabled="busy || editorOperationPending"
             @click="signOut"
           >
             <svg

@@ -4,7 +4,7 @@ import type { ManagedPostSummary } from "../../types/post";
 import PublicationBadge from "../ui/PublicationBadge.vue";
 
 import { formatDate } from "../../utils/date";
-import { articlePath } from "../../utils/article-route";
+import { articlePath, articleEditPath } from "../../utils/article-route";
 
 const props = defineProps<{
   post: ManagedPostSummary;
@@ -62,16 +62,9 @@ watch(
       </div>
 
       <h3 class="post-title">
-        <NuxtLink
-          v-if="post.status === 'published'"
-          :to="articlePath(post.slug)"
-        >
+        <NuxtLink :to="articleEditPath(post.id)">
           {{ post.title }}
         </NuxtLink>
-
-        <span v-else>
-          {{ post.title }}
-        </span>
       </h3>
 
       <div class="post-metadata">
@@ -113,6 +106,27 @@ watch(
     </div>
 
     <div class="post-actions">
+      <NuxtLink
+        :to="articleEditPath(post.id)"
+        class="post-action edit-action"
+        :aria-label="`Edit ${post.title}`"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m16 3 5 5L8 21H3v-5L16 3Z" />
+          <path d="m14 5 5 5" />
+        </svg>
+
+        Edit
+      </NuxtLink>
+
       <NuxtLink
         v-if="post.status === 'published'"
         :to="articlePath(post.slug)"
@@ -254,6 +268,21 @@ watch(
 .post-action:hover {
   background: var(--color-blush);
   border-color: var(--color-primary);
+}
+
+.edit-action {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.edit-action:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-primary-text);
+}
+
+.post-actions {
+  flex-wrap: wrap;
 }
 
 @media (max-width: 768px) {

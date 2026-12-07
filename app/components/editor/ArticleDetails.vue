@@ -15,6 +15,10 @@ defineProps<{
   errors: ArticleEditorErrors;
 }>();
 
+const emit = defineEmits<{
+  busy: [value: boolean];
+}>();
+
 const model = defineModel<ArticleEditorState>({
   required: true,
 });
@@ -91,6 +95,7 @@ const model = defineModel<ArticleEditorState>({
           v-model="model.tags"
           :disabled="disabled"
           :error="errors.tags"
+          @busy="emit('busy', $event)"
         />
       </div>
     </div>

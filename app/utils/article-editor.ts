@@ -8,6 +8,7 @@ import type {
   CreatePostInput,
   ManagedPostDetail,
   PublicationStatus,
+  UpdatePostInput,
 } from "../types/post";
 
 import { MAX_ARTICLE_LENGTH } from "./markdown-editor";
@@ -262,4 +263,109 @@ export function getEditorSnapshot(state: ArticleEditorState): string {
     ...state,
     tags: state.tags.map((tag) => tag.id),
   });
+}
+
+export function buildArticleUpdatePayload(
+  state: ArticleEditorState,
+  original: ManagedPostDetail,
+  action: ArticleSaveAction,
+  now = new Date(),
+): UpdatePostInput {
+  const originalState = articleToEditorState(original);
+
+  const preservingSchedule =
+    action === "publish" &&
+    original.status === "scheduled" &&
+    state.publicationTiming === "scheduled" &&
+    state.scheduledAt === originalState.scheduledAt;
+
+  const validationState = preservingSchedule
+    ? {
+        ...state,
+        publicationTiming: "immediate" as const,
+      }
+    : state;
+
+  const errors = validateArticle(validationState, action, now);
+
+  if (Object.keys(errors).length) {
+    throw new Error("Cannot build an update for an invalid article.");
+  }
+
+  const payload: UpdatePostInput = {
+    title: state.title.trim(),
+    body: state.body,
+    excerpt: state.excerptMode === "auto" ? null : state.excerpt.trim(),
+    headerImage: state.headerImage.trim() || null,
+    tagIds: state.tags.map((tag) => tag.id),
+    commentsEnabled: state.commentsEnabled,
+    status: action === "draft" ? "draft" : "published",
+  };
+
+  if (action === "draft") {
+    return payload;
+  }
+
+  if (state.publicationTiming === "scheduled") {
+    if (preservingSchedule) {
+      return payload;
+    }
+
+    const date = parseLocalDateTime(state.scheduledAt);
+
+    if (!date || date <= now) {
+      throw new Error("Invalid publication date.");
+    }
+
+    payload.publishedAt = date.toISOString();
+
+    return payload;
+  }
+
+  if (original.status === "published") {
+    return payload;
+  }
+
+  // A scheduled article may have become public
+  // while the editor was open.
+  if (
+    original.status === "scheduled" &&
+    new Date(original.publishedAt) <= now
+  ) {
+    return payload;
+  }
+
+  if (original.status === "scheduled") {
+    payload.publishedAt = now.toISOString();
+  }
+
+  // Publishing a draft without publishedAt lets
+  // the backend assign the actual publication time.
+  return payload;
+}
+
+export function validateArticleUpdate(
+  state: ArticleEditorState,
+  original: ManagedPostDetail,
+  action: ArticleSaveAction,
+  now = new Date(),
+): ArticleEditorErrors {
+  const originalState = articleToEditorState(original);
+
+  const preservingSchedule =
+    action === "publish" &&
+    original.status === "scheduled" &&
+    state.publicationTiming === "scheduled" &&
+    state.scheduledAt === originalState.scheduledAt;
+
+  return validateArticle(
+    preservingSchedule
+      ? {
+          ...state,
+          publicationTiming: "immediate",
+        }
+      : state,
+    action,
+    now,
+  );
 }

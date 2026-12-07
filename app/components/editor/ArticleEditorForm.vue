@@ -4,6 +4,8 @@ import type {
   ArticleEditorErrors,
 } from "../../types/editor";
 
+import type { ManagedPostDetail } from "../../types/post";
+
 import MarkdownEditor from "./MarkdownEditor.vue";
 import ArticleDetails from "./ArticleDetails.vue";
 import PublicationSettings from "./PublicationSettings.vue";
@@ -15,6 +17,11 @@ import { MAX_TITLE_LENGTH } from "../../utils/article-editor";
 defineProps<{
   disabled?: boolean;
   errors: ArticleEditorErrors;
+  article?: ManagedPostDetail | null;
+}>();
+
+const emit = defineEmits<{
+  busy: [value: boolean];
 }>();
 
 const model = defineModel<ArticleEditorState>({
@@ -59,12 +66,18 @@ const model = defineModel<ArticleEditorState>({
     <MarkdownEditor v-model="model.body" :disabled="disabled" />
 
     <div class="article-settings-grid">
-      <ArticleDetails v-model="model" :errors="errors" :disabled="disabled" />
+      <ArticleDetails
+        v-model="model"
+        :errors="errors"
+        :disabled="disabled"
+        @busy="emit('busy', $event)"
+      />
 
       <PublicationSettings
         v-model="model"
         :errors="errors"
         :disabled="disabled"
+        :article="article"
       />
     </div>
   </div>
